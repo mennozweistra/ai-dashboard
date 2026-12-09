@@ -9,6 +9,9 @@ use AiToolset\AiLib\Schemas\TicketRef;
 
 final readonly class TicketListViewBuilder
 {
+    /** Statuses of a ticket that is being worked on, as opposed to pending or done. */
+    private const array IN_FLIGHT_STATUSES = ['active', 'blocked', 'failed', 'review', 'skipped'];
+
     /**
      * @param array<TicketRef> $tickets
      * @param list<string> $templates Available `bin/tm` template names (ticket
@@ -47,18 +50,19 @@ final readonly class TicketListViewBuilder
             // task, so dropping it would take live work off the page. Done
             // is dropped by this rule too, on its own, regardless of
             // $showDone above.
-            $inFlightStatuses = ['active', 'blocked', 'failed', 'review', 'skipped'];
             $tickets = array_values(array_filter(
                 $tickets,
-                fn(TicketRef $t) => in_array($t->status, $inFlightStatuses, true),
+                fn(TicketRef $t) => in_array($t->status, self::IN_FLIGHT_STATUSES, true),
             ));
         }
 
+        // Within one priority, tickets being worked on come before pending and done ones.
+        $isInFlight = fn(TicketRef $t): int => (int) in_array($t->status, self::IN_FLIGHT_STATUSES, true);
         usort(
             $tickets,
             fn(TicketRef $a, TicketRef $b) =>
-                [$b->priority ?? 0, $b->createdAt, $b->id]
-                <=> [$a->priority ?? 0, $a->createdAt, $a->id],
+                [$b->priority ?? 0, $isInFlight($b), $b->createdAt, $b->id]
+                <=> [$a->priority ?? 0, $isInFlight($a), $a->createdAt, $a->id],
         );
 
         return new TicketListViewModel(

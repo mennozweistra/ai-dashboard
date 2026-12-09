@@ -478,3 +478,11 @@ As of ticket 161, the same `TM_DB` variable is honored by `bin/tm` and `bin/tm-m
 **Reason:** `.ticket-row a` is `display: grid` on each row's own `<a>` individually — there is no subgrid tying rows together. An `auto` track is sized by that one row's own content, so a free-text comment column sized `auto` would give every row a different column width instead of a shared one, and a long comment would widen its row rather than truncate. A fraction of the row's own width (`fr`) resolves to the same pixel value in every row because every row's grid container is the same width, which is what makes the comment column, and the pre-existing name+id column beside it, line up down the whole list.
 
 **Where:** `public/static/style.css` (`.ticket-row a`), `docs/ui/design-system.md` §7
+
+## 2026-12-09 — Ticket list: in-flight tickets first within a priority
+
+**Decision:** `TicketListViewBuilder` sorts by `[priority DESC, in-flight DESC, createdAt DESC, id DESC]`. A ticket is in flight when its status is active, blocked, failed, review or skipped; the same status list drives the in-flight filter.
+
+**Reason:** Within one priority, a newer pending ticket used to sit above an older ticket that is being worked on. The work in progress belongs at the top of its priority group.
+
+**Where:** `src/View/TicketListViewBuilder.php`, `tests/View/TicketListViewBuilderTest.php`

@@ -123,6 +123,23 @@ final class TicketListViewBuilderTest extends BaseViewTest
     }
 
     #[Test]
+    public function it_puts_in_flight_tickets_before_pending_ones_within_a_priority(): void
+    {
+        $activeOld = $this->ticketService->add(new TicketIn(projectId: $this->projectId, name: 'active-old', priority: 1));
+        $pendingNew = $this->ticketService->add(new TicketIn(projectId: $this->projectId, name: 'pending-new', priority: 1));
+        $pendingHigh = $this->ticketService->add(new TicketIn(projectId: $this->projectId, name: 'pending-high', priority: 2));
+        $this->ticketService->set(id: $activeOld->id, status: 'active');
+
+        $project = $this->projectService->show($this->projectId);
+        $model = $this->builder->build($project, $this->ticketService->list($this->projectId), showDone: false);
+
+        self::assertSame(
+            [$pendingHigh->id, $activeOld->id, $pendingNew->id],
+            array_map(fn($row) => $row->id, $model->tickets),
+        );
+    }
+
+    #[Test]
     public function it_keeps_only_in_flight_statuses_ordered_by_priority_when_filter_is_on(): void
     {
         // Requirement 74: kept statuses are active, blocked, failed, review,
