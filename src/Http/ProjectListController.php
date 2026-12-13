@@ -17,10 +17,10 @@ final readonly class ProjectListController
         private ProjectListViewBuilder $viewBuilder,
     ) {}
 
-    public function __invoke(bool $showDone = false): Response
+    public function __invoke(bool $showDone = false, bool $inFlight = false): Response
     {
         $projects = $this->projectService->list(includeArchived: false);
-        $model = $this->viewBuilder->build($projects, $showDone);
+        $model = $this->viewBuilder->build($projects, $showDone, $inFlight);
         $html = $this->twig->render('project_list.html.twig', ['model' => $model]);
         $response = new Response($html, 200, ['Content-Type' => 'text/html; charset=utf-8']);
         $response->headers->set('Cache-Control', 'no-store, must-revalidate');

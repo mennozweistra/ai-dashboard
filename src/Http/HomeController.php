@@ -38,6 +38,6 @@ final readonly class HomeController
 
         $showDoneProjects = $request->query->has('show_done');
 
-        return ($this->projectList)($showDoneProjects);
+        return ($this->projectList)($showDoneProjects, $request->query->has('in_flight'));
     }
 }

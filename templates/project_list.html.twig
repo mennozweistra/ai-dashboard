@@ -9,10 +9,17 @@
             <input type="checkbox" id="show-done-toggle" name="show_done" value="1"
                    {% if model.showDone %}checked{% endif %} onchange="this.form.submit()">
             <label for="show-done-toggle">show done</label>
+            <input type="checkbox" id="in-flight-toggle" name="in_flight" value="1"
+                   {% if model.inFlight %}checked{% endif %} onchange="this.form.submit()">
+            <label for="in-flight-toggle">in flight</label>
         </form>
     </div>
     {% if model.projects is empty %}
-        <p class="empty">{% if model.showDone %}No projects yet.{% else %}No projects (excluding done).{% endif %}</p>
+        {% if model.inFlight %}
+            <p class="empty">No projects being worked on.</p>
+        {% else %}
+            <p class="empty">{% if model.showDone %}No projects yet.{% else %}No projects (excluding done).{% endif %}</p>
+        {% endif %}
     {% else %}
         <ul class="projects-list">
             {% for project in model.projects %}

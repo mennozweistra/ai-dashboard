@@ -9,9 +9,15 @@ use AiToolset\AiLib\Schemas\ProjectRef;
 final readonly class ProjectListViewBuilder
 {
     /** @param array<ProjectRef> $projects */
-    public function build(array $projects, bool $showDone): ProjectListViewModel
+    public function build(array $projects, bool $showDone, bool $inFlight = false): ProjectListViewModel
     {
-        if (!$showDone) {
+        // In flight wins over show done, as on the ticket list: the same statuses count.
+        if ($inFlight) {
+            $projects = array_values(array_filter(
+                $projects,
+                fn(ProjectRef $p) => in_array($p->status, TicketListViewBuilder::IN_FLIGHT_STATUSES, true),
+            ));
+        } elseif (!$showDone) {
             $projects = array_values(array_filter($projects, fn(ProjectRef $p) => $p->status !== 'done'));
         }
 
@@ -23,6 +29,7 @@ final readonly class ProjectListViewBuilder
                 $projects,
             ),
             showDone: $showDone,
+            inFlight: $inFlight,
         );
     }
 }

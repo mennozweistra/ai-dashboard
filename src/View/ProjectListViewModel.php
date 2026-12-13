@@ -10,5 +10,6 @@ final readonly class ProjectListViewModel
     public function __construct(
         public array $projects,
         public bool $showDone,
+        public bool $inFlight = false,
     ) {}
 }

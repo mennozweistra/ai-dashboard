@@ -9,6 +9,7 @@ use AiToolset\AiLib\Domain\SystemClock;
 use AiToolset\AiLib\Repositories\ProjectRepository;
 use AiToolset\AiLib\Repositories\TicketRepository;
 use AiToolset\AiLib\Schemas\ProjectIn;
+use AiToolset\AiLib\Schemas\ProjectRef;
 use AiToolset\AiLib\Services\ProjectService;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -108,5 +109,25 @@ final class ProjectListViewBuilderTest extends BaseViewTest
 
         self::assertFalse($modelWithout->showDone);
         self::assertTrue($modelWith->showDone);
+    }
+
+    #[Test]
+    public function in_flight_keeps_only_projects_being_worked_on_even_with_show_done(): void
+    {
+        $ref = fn(int $id, string $status) => new ProjectRef(
+            $id,
+            'p' . $id,
+            '/p' . $id,
+            false,
+            $status,
+            new \DateTimeImmutable(),
+            null,
+        );
+        $refs = [$ref(1, 'active'), $ref(2, 'pending'), $ref(3, 'done'), $ref(4, 'blocked'), $ref(5, 'review')];
+
+        $model = $this->builder->build($refs, showDone: true, inFlight: true);
+
+        self::assertSame([1, 4, 5], array_map(fn($row) => $row->id, $model->projects));
+        self::assertTrue($model->inFlight);
     }
 }

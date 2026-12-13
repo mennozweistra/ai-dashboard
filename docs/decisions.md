@@ -486,3 +486,7 @@ As of ticket 161, the same `TM_DB` variable is honored by `bin/tm` and `bin/tm-m
 **Reason:** Within one priority, a newer pending ticket used to sit above an older ticket that is being worked on. The work in progress belongs at the top of its priority group.
 
 **Where:** `src/View/TicketListViewBuilder.php`, `tests/View/TicketListViewBuilderTest.php`
+
+## 2026-12-13 — Project list: in-flight filter
+
+**Decision:** The project list gets the same "in flight" checkbox as the ticket list (`?in_flight=1`). A project is in flight when its status is in `TicketListViewBuilder::IN_FLIGHT_STATUSES` (active, blocked, failed, review, skipped); that constant is now public so both lists share one definition. As on the ticket list, the filter wins over "show done". Asked for by Menno to keep paused and finished projects out of view (tm ticket 428).

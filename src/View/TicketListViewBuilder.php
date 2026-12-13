@@ -10,7 +10,7 @@ use AiToolset\AiLib\Schemas\TicketRef;
 final readonly class TicketListViewBuilder
 {
     /** Statuses of a ticket that is being worked on, as opposed to pending or done. */
-    private const array IN_FLIGHT_STATUSES = ['active', 'blocked', 'failed', 'review', 'skipped'];
+    public const array IN_FLIGHT_STATUSES = ['active', 'blocked', 'failed', 'review', 'skipped'];
 
     /**
      * @param array<TicketRef> $tickets
