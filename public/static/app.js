@@ -15,30 +15,36 @@ function bindPersistedToggle(checkbox, storageKey) {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-    var PREF_KEY = 'tm_show_done';
+    // List filters kept in the URL and remembered in localStorage. One key per
+    // filter, shared by the project list and the ticket lists.
+    var URL_TOGGLES = [['show_done', 'tm_show_done'], ['in_flight', 'tm_in_flight']];
     var url = new URL(window.location.href);
-    var inUrl = url.searchParams.get('show_done') === '1';
-    var checkbox = document.querySelector('input[name="show_done"]');
+    var missing = false;
 
-    if (checkbox) {
-        var stored = localStorage.getItem(PREF_KEY);
+    URL_TOGGLES.forEach(function (t) {
+        var checkbox = document.querySelector('input[name="' + t[0] + '"]');
+        // On pages without the toggle, do not touch localStorage at all
+        if (!checkbox) return;
+        var inUrl = url.searchParams.get(t[0]) === '1';
 
-        // If preference is on but not in URL yet, redirect to add it
-        if (!inUrl && stored === '1') {
-            url.searchParams.set('show_done', '1');
-            window.location.replace(url.toString());
+        // If preference is on but not in URL yet, add it (one redirect for all)
+        if (!inUrl && localStorage.getItem(t[1]) === '1') {
+            url.searchParams.set(t[0], '1');
+            missing = true;
             return;
         }
 
-        // Sync URL → localStorage (only on pages that have the toggle)
-        localStorage.setItem(PREF_KEY, inUrl ? '1' : '0');
-
-        // Keep localStorage in sync when the user changes the toggle
+        // Sync URL → localStorage, and keep it in sync on change
+        localStorage.setItem(t[1], inUrl ? '1' : '0');
         checkbox.addEventListener('change', function () {
-            localStorage.setItem(PREF_KEY, checkbox.checked ? '1' : '0');
+            localStorage.setItem(t[1], checkbox.checked ? '1' : '0');
         });
+    });
+
+    if (missing) {
+        window.location.replace(url.toString());
+        return;
     }
-    // On pages without the toggle, do not touch localStorage at all
 
     // Persist the log section (whole list) open/closed state across page refreshes.
     bindPersistedToggle(document.querySelector('#logs-toggle'), 'tm_logs_open');

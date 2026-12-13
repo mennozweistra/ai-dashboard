@@ -490,3 +490,7 @@ As of ticket 161, the same `TM_DB` variable is honored by `bin/tm` and `bin/tm-m
 ## 2026-12-13 — Project list: in-flight filter
 
 **Decision:** The project list gets the same "in flight" checkbox as the ticket list (`?in_flight=1`). A project is in flight when its status is in `TicketListViewBuilder::IN_FLIGHT_STATUSES` (active, blocked, failed, review, skipped); that constant is now public so both lists share one definition. As on the ticket list, the filter wins over "show done". Asked for by Menno to keep paused and finished projects out of view (tm ticket 428).
+
+## 2026-12-13 — "in flight" is remembered like "show done"
+
+**Decision:** `public/static/app.js` handles both list filters with one loop: `show_done` in localStorage key `tm_show_done`, `in_flight` in `tm_in_flight`. Each key is shared by the project list and the ticket lists. A filter that is remembered as on but missing from the URL is added, with one redirect for both. Checked in a browser: on, off, and both on (tm ticket 428).
