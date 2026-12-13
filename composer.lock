@@ -11,13 +11,13 @@
             "version": "dev-main",
             "source": {
                 "type": "git",
-                "url": "git@github.com:mennozweistra/ai-lib.git",
-                "reference": "7646d71d958689541599c499524b8dc78cef677a"
+                "url": "https://github.com/mennozweistra/ai-lib.git",
+                "reference": "083da64a8109d44fa428c8449627443939c8a388"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mennozweistra/ai-lib/zipball/7646d71d958689541599c499524b8dc78cef677a",
-                "reference": "7646d71d958689541599c499524b8dc78cef677a",
+                "url": "https://api.github.com/repos/mennozweistra/ai-lib/zipball/083da64a8109d44fa428c8449627443939c8a388",
+                "reference": "083da64a8109d44fa428c8449627443939c8a388",
                 "shasum": ""
             },
             "require": {
@@ -70,21 +70,28 @@
                     "rector process --dry-run"
                 ]
             },
+            "license": [
+                "MIT"
+            ],
             "description": "Shared library for the ai-toolset — the data plane and central code consumed by workflow managers and the dashboard",
-            "time": "2026-08-13T19:18:15+00:00"
+            "support": {
+                "source": "https://github.com/mennozweistra/ai-lib/tree/main",
+                "issues": "https://github.com/mennozweistra/ai-lib/issues"
+            },
+            "time": "2026-11-11T10:33:39+00:00"
         },
         {
             "name": "ai-toolset/tm",
             "version": "dev-main",
             "source": {
                 "type": "git",
-                "url": "git@github.com:mennozweistra/ai-tm.git",
-                "reference": "1e0bbfbe5653622b3960fb66017b8594badf5dc1"
+                "url": "https://github.com/mennozweistra/ai-tm.git",
+                "reference": "1aa38c5795679744a0a2afbfb0b318adc6808db1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mennozweistra/ai-tm/zipball/1e0bbfbe5653622b3960fb66017b8594badf5dc1",
-                "reference": "1e0bbfbe5653622b3960fb66017b8594badf5dc1",
+                "url": "https://api.github.com/repos/mennozweistra/ai-tm/zipball/1aa38c5795679744a0a2afbfb0b318adc6808db1",
+                "reference": "1aa38c5795679744a0a2afbfb0b318adc6808db1",
                 "shasum": ""
             },
             "require": {
@@ -142,8 +149,15 @@
                     "rector process --dry-run"
                 ]
             },
+            "license": [
+                "MIT"
+            ],
             "description": "Task manager for the toolset",
-            "time": "2026-08-13T19:19:15+00:00"
+            "support": {
+                "source": "https://github.com/mennozweistra/ai-tm/tree/main",
+                "issues": "https://github.com/mennozweistra/ai-tm/issues"
+            },
+            "time": "2026-12-13T12:52:28+00:00"
         },
         {
             "name": "cakephp/chronos",
